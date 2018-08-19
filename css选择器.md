@@ -204,3 +204,50 @@ input[type='text']{height: 30px}
 </body>
 </html>
 ```
+#### 几种样式:
+* 边框:为内容添加边框`<div style="border: 2px solid red">Downtiser</div>"`设置边框，宽度为2像素，类型为实线，颜色为red
+    * 线条类型还有：dotted点虚线 double双层边框
+    * `border`改为
+        * `border-left`只在左边加边框
+        * `border-right`只在右边加边框
+        * `border-buttom`只在底部加边框
+        * `border-top`只在顶部加边框
+* height:设置标签高度, `height=40px`
+* width:设置标签宽度,`witdth=100px` `px`设置单位为像素，`80%`可以设置占页面宽度的80%，注意height不能这样设置，因为高度无穷尽
+* font-size:设置字体大小,`font-size=25px`
+* text-align:设置内容位置,`text-align=center`使内容水平居中
+* line-height:使内容垂直居中,要将值设为这个标签的高度:`line-height=40px`
+* font-weight:设置字体粗细，可以自己指定粗细`font-weight=600`,也可以默认`font-weight=bold`
+* color:设置字体颜色
+* **float**:因为div是块级标签，如果想将两个div，一个宽度为70%，另一个为30%，堆叠在同一行，就需要添加`float`属性,`float=left`表示向左堆叠,如果几个堆叠的div宽度超过100%，超出的div就会自动换行,当在div中嵌套float的div时，为避免主div边框消失，需要在内部最后加上`<div style="clear: both"></div>`
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <div style="width: 30%;background-color: rebeccapurple;float: left">lol</div>
+    <div style="width: 70%;background-color: dimgrey;float: left">lol</div>
+</body>
+</html>
+```
+* **display**:将块级标签转换为行内标签:`display=inline`,将行内标签转换为块级标签:`display=block`
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <div style="display: inline;background-color: blueviolet">dodo</div>
+    <span style="background-color: blue;display: block">skdoskd</span>
+</body>
+</html>
+```
+* 内联标签无法设置高度，宽度，padding，边距等,块级标签可以,所以希望一个标签既具有行内标签属性，又有块级标签属性，需要用`deiplay=inline-block`,使标签既具有inline特性：默认自己有多少占多少，又具有block特性：可以设置高度，宽度，padding，边距等特性
+* `display=none`:让标签消失,可以实现用户触发时出现，未触发时不可见
+* padding:内边距
+* margin:外边距
