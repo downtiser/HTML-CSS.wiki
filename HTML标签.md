@@ -283,7 +283,7 @@ if __name__ == "__main__":
 </body>
 </html>
 ```
-    * 设置锚点：点击该标签，就会跳转到本网页的指定位置
+* 设置锚点：点击该标签，就会跳转到本网页的指定位置
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -301,6 +301,139 @@ if __name__ == "__main__":
 </body>
 </html>
 ```
-
+* `<img src"" />`标签：用于在网页中插入图片，`src`属性指定图片源，`style`属性中可以用`height`，`width`等属性设置图片大小格式,通过将此标签嵌套在a标签中还可以用图片做超链接  
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <a href="http://www.baidu.com">
+        <img src="images/pic2.jpg" style="height: 200px;width: 400px" alt="a image" title="image"/>
+        <!--alt用于在图片失效时显示内容-->
+    </a>
+</body>
+</html>
+```  
+* 列表：
+    * 将`<li></li>`标签嵌套在`<ul></ul>`标签中形成列表,ul标签下再插入ul标签可以做多级列表
+    * 将ul替换为ol可以使列表前每列前的圆点变为数字.
+    * 将ul替换为dl,生成分层列表,可以在其中插入`<dt></dt>`指定每层的标题`<dd></dd>`指定每级的内容
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <ul>
+        <li>搜索引擎:
+            <ul>  <!--普通列表，以圆点开头-->
+                <li>
+                    <a href="http://www.baidu.com">百度</a>
+                </li>
+                <li>
+                    <a href="http://www.google.com">google</a>
+                </li>
+            </ul>
+        </li>
+        <li>省份:
+            <ol>  <!--数字列表，以数字开头-->
+                <li>浙江省</li>
+                <li>河北省</li>
+                <li>广东省</li>
+            </ol>
+        </li>
+        <li>分层列表
+            <dl>
+                <dt>t1</dt>
+                <dd>d1</dd>
+                <dd>d2</dd>
+                <dd>d3</dd>
+                <dt>t2</dt>
+                <dd>d1</dd>
+                <dd>d2</dd>
+                <dd>d3</dd>
+            </dl>
+        </li>
+    </ul>
+</body>
+</html>
+```
+* `<table></table>`表格,嵌套`<thead></thead>`设置表头,`<tbody></tbody>`嵌套表格主要内容',<tr></tr>'生成新的一行,`<th></th>`生成表头的列，`<td></td>`生成表体的列：通过给每列添加`colspan`和`rowspan`属性可以实现合并单元格的效果
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="1"> <!--border设置边框-->
+    <thead> <!--生成表头-->
+        <tr>
+            <!--tr生成新的一行-->
+            <th>姓名</th> <!--th为表头的列-->
+            <th>学号</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+    <!--添加表格内容-->
+        <tr>
+            <td rowspan="2">downtiser</td> <!--td为每行的列 rowspan指定该单元格占两行-->
+            <td>3170103452</td>
+            <td>
+                <a href="http://www.baidu.com" target="_blank">搜索</a>
+                <a href="image.html" target="_blank">图片</a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">317010333</td>
+            <!--colspan指定该单元格占两列-->
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>
+```
+* `<label for""></label>`：label通常和input联合使用，通过为label添加for属性关联输入框的id，使得两者建立关联，当点击lable中的文字时时会自动跳转到关联的input中
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <label for="username">用户名:</label>
+    <input id="username" type="text">
+</body>
+</html>
+```
+* `<field></field>` 配合`<legend></legend>`标签实现为指定内容添加边框的效果,示例如下:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <fieldset>
+        <legend>Log in</legend>
+        <label for="username">用户名:</label>
+        <input id="username" name="user" type="text">
+        <br />
+        <label for="password">密码:</label>
+        <input id="password" name="password" type="password">
+    </fieldset>
+</body>
+</html>
+```  
+结果:![结果](https://github.com/downtiser/HTML-CSS/blob/master/http_pic2.jpg)
 
 
