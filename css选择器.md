@@ -219,7 +219,7 @@ input[type='text']{height: 30px}
 * line-height:使内容垂直居中,要将值设为这个标签的高度:`line-height=40px`
 * font-weight:设置字体粗细，可以自己指定粗细`font-weight=600`,也可以默认`font-weight=bold`
 * color:设置字体颜色
-* **float**:因为div是块级标签，如果想将两个div，一个宽度为70%，另一个为30%，堆叠在同一行，就需要添加`float`属性,`float=left`表示向左堆叠,如果几个堆叠的div宽度超过100%，超出的div就会自动换行,当在div中嵌套float的div时，为避免主div边框消失，需要在内部最后加上`<div style="clear: both"></div>`
+* **float**:因为div是块级标签，如果想将两个div，一个宽度为70%，另一个为30%，堆叠在同一行，就需要添加`float`属性,`float=left`表示向左堆叠,如果几个堆叠的div宽度超过100%，超出的div就会自动换行. 当使用float时，为避免子标签失去父标签的控制，需要在内部最后加上`<div style="clear: both"></div>`
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -249,5 +249,5 @@ input[type='text']{height: 30px}
 ```
 * 内联标签无法设置高度，宽度，padding，边距等,块级标签可以,所以希望一个标签既具有行内标签属性，又有块级标签属性，需要用`deiplay=inline-block`,使标签既具有inline特性：默认自己有多少占多少，又具有block特性：可以设置高度，宽度，padding，边距等特性
 * `display=none`:让标签消失,可以实现用户触发时出现，未触发时不可见
-* padding:内边距
-* margin:外边距
+* margin:外边距，通过为子div标签设置如`margin-top:10px`可以让子标签不再和父标签顶部贴合，而是会留出指定边距，但子标签本身高度并没有变化,而是其位置发生变化，类似的还有`margin-buttom`,`margin-left`,`margin-right`. 主要应用于使div标签居中:`margin: 0 auto`,意义就是使该标签上下间距为0，左右自动居中
+* padding:内边距，通过为div标签设置`padding-top:10px`,可以让标签本身尺寸发生变化，相当于往标签上部填充标签，里面的文字等会向下移动，效果是区块位置没变，而往下延伸，`padding-buttom:`则是在标签底部接上指定尺寸的标签，标签内的内容不会移动，标签效果和top一样，只是内容移动不同
