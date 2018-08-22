@@ -23,4 +23,7 @@ previousElementSibling  // 上一个兄弟标签元素
     
 * 标签操作：
     1. `tag1.innerText`获取标签中的文本内容,可以进行赋值更改，可结合标签查找和for循环进行批量修改
-    2. 
+    2. `tag1.className`获取标签的类属性值，并可赋值修改
+    3. `tag1.classList`获取标签的多个类属性值，组成一个列表返回，可通过`.add()`,`.remove()`方法添加移除
+* 标签事件：
+    1. `onclick("fun()")`为标签添onclick属性，并绑定操作，当鼠标点击标签时就会执行绑定的操作
