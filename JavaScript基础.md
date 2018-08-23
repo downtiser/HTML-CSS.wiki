@@ -102,3 +102,10 @@ if(条件){
 * 比较判断:`1=="1"`返回true,表示值相等,`1==="1"`返回false,表示包括值和类型都相等,`1!="1" `返回false,表示值不相等，`1!=="1"`返回true，表示值和类型都不相等
 * 关系：与:`&&`, 或:`||`
 * 返回顶部：`document.documentElement.scrolltop=0`
+* `break`:结束循环;`continue`直接开始下一次循环
+* `while(){}`和python的while循环类似
+* `switch(n){case 123:console.log(123);break; case 456:console.log(456);break;default:console.log("n");}`switch语句，和C的类似
+* 定义函数:
+    * `function f(arg){return arg;}`，普通函数
+    * 匿名函数 `function(){}`只在定义函数时调用，可与setInterval搭配
+    * 自执行函数 `(function(arg){console.log(arg)})(a)`函数定义完后直接执行并传入参数，使得无需调用该函数就可以执行函数，当导入js插件时其外部都会定义这么一个函数，避免多个插件的函数名重复导致混乱
