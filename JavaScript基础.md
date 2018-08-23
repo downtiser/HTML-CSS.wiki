@@ -101,4 +101,4 @@ if(条件){
 ```
 * 比较判断:`1=="1"`返回true,表示值相等,`1==="1"`返回false,表示包括值和类型都相等,`1!="1" `返回false,表示值不相等，`1!=="1"`返回true，表示值和类型都不相等
 * 关系：与:`&&`, 或:`||`
-* 返回顶部：`document.body.scrolltop=0`
+* 返回顶部：`document.documentElement.scrolltop=0`
