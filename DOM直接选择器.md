@@ -26,9 +26,38 @@ previousElementSibling  // 上一个兄弟标签元素
     2. `tag1.className`获取标签的类属性值，并可赋值修改
     3. `tag1.classList`获取标签的多个类属性值，组成一个列表返回，可通过`.add()`,`.remove()`方法添加移除
     4. `checkbox.ckecked = true`获取checkbox标签内的选择情况，赋值为true则会勾选，false则会取消选择
+    5. `tag.innerHTML` 找到标签内的全部内容，包括标签,也可以往其中重新赋值加入新标签
+    6. `tag.value` 获取标签内value属性的值，并可重新赋值，主要用于input标签和select标签
+    7. `tag.selectedIndex`获取select标签选项的索引，并可重新赋值
+    8. `tag.style`获取标签样式， `tag.style.fontSize = "15px"`获取具体样式并做修改
+    9. `tag.setAttribute("id","i1")`设置标签属性
+    10. `tag.removeAttribute("id") `移除属性
+    11. `tag.attributes`获取所有属性
+    12. `tag.submit()`使表签能够提交表单
+* 创建标签并添加到html中:
+    1. `var tag = "<input type="text" />";parentTag.insertAdjacentHTML('beforeEnd',tag)`创建一个标签，并将其插入到其父标签内部的最后,第一个参数只能是'beforeBegin'、 'afterBegin'、 'beforeEnd'、 'afterEnd'
+        * `beforeBegin`,在指定标签外部前一个位置插入
+        * `afterBegin`,在指定标签内部第一个位置插入
+        * `beforeEnd`在内部最后一个位置插入
+        * `afterEnd`在外部后一个位置插入
+    2. `var tag = document.createElement("input");parentTag.appendChild(tag)`创建一个标签对象
+* `alert(123)`弹出警告框
+* `confirm("Right?")`弹出确认框，当点击确认时返回true,点击取消时返回false
+* `location.href`获取当前页面url，也可以进行赋值修改进行跳转
+* `location.reload()`刷新页面
+* `obj = setInterval("f()",5000)`实例化定时器
+* `clearInterval(obj)`清除定时器实例
+* `setTimeOut("f()",5000)`，在指定时间后执行绑定操作，只执行一次
+* `clearTimeOut()`删除等待器
 * 标签事件：
-    1. `onclick("fun()")`为标签添onclick属性，并绑定操作，当鼠标点击标签时就会执行绑定的操作
-用onclick配合js实现的模态框，并包含全选，取消，反选等功能:
+    1. `onclick="fun();"`为标签添onclick属性，并绑定操作，当鼠标点击标签时就会执行绑定的操作
+    2. `onfocus="fun();"`当标签获取焦点时执行绑定的操作
+    3. `onblur="fun();"`当标签失去焦点时执行绑定的操作,可配合onfocus实现光标未进入input时有默认内容，进入时出现默认内容. PS:也可以直接在input框内添加属性`placeholder = "内容"`实现
+    4. `onmouseover="f();"`当鼠标移动到指定标签处时执行绑定命令
+    5. `onmouseout="f();"`当鼠标移出指定标签时执行
+* 事件总表：  
+![event](https://github.com/downtiser/HTML-CSS/blob/master/event.png)
+* js事件，行为，结构相分离:用js实现hover的功能,用了绑定事件的另一种方式，先获取dom对象，然后用`obj.事件名=...`进行绑定
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -36,159 +65,42 @@ previousElementSibling  // 上一个兄弟标签元素
     <meta charset="UTF-8">
     <title>Title</title>
     <style>
-        .cover{
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            background-color: #24292e;
-            opacity: 0.5;
-            z-index: 2;
-        }
-        .window{
-            height: 350px;
-            width: 500px;
-            position: fixed;
-            left: 50%;
-            top: 50%;
-            margin-left: -250px;
-            margin-top: -200px;
-            background-color: aliceblue;
-            z-index: 3;
-        }
-
-        .hide{
-        display: none;
+        .table{
+            height: 300px;
+            width: 600px;
         }
     </style>
 </head>
-<body style="margin: 0">
-    <div> <!--底层-->
-        <div>
-            <input type="button" value="添加" onclick="show()">
-            <input type="button" value="全选" onclick="ChooseAll()">
-            <input type="button" value="取消" onclick="CancleAll()">
-            <input type="button" value="反选" onclick="ReverseAll()">
-        </div>
-        <div>
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th>
-                            选择
-                        </th>
-                        <th>
-                            主机IP地址
-                        </th>
-                        <th>
-                            端口号
-                        </th>
-                    </tr>
-                </thead>
-                <tbody id="tb">
-                    <tr>
-                        <td>
-                            <input type="checkbox">
-                        </td>
-                        <td>
-                            192.168.10.10
-                        </td>
-                        <td>
-                            6080
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="checkbox">
-                        </td>
-                        <td>
-                            192.168.10.20
-                        </td>
-                        <td>
-                            6080
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <div id="cover1" class="cover hide">
-        <!--遮罩层-->
-    </div>
-    <div id="win1" class="window hide">
-        <!--模态框-->
-        <div style="margin-top: 100px">
-            <div style="width: 350px;margin: 0 auto">
-                <div>
-                    <input id="ip" type="text" style="display: block; margin: 15px auto" value="请输入主机IP地址" onclick="hide_ip()">
-                </div>
-                <div>
-                    <input id="port" type="text" style="display: block; margin: 15px auto" value="请输入端口号" onclick="hide_port()">
-                </div>
-            </div>
-            <div style="width: 160px; margin: 0 auto">
-                <div style="float: right">
-                    <input type="button" value="提交" onclick="hide()">
-                </div>
-                <div style="float: left">
-                    <input type="button" value="取消" onclick="hide()">
-                </div>
-                <div style="clear: both"></div>
-            </div>
-        </div>
-    </div>
+<body>
+    <table class="table">
+        <tr><td>1</td><td>2</td><td>3</td></tr>
+        <tr><td>1</td><td>2</td><td>3</td></tr>
+        <tr><td>1</td><td>2</td><td>3</td></tr>
+    </table>
+
 
     <script>
-        function show() {
-            document.getElementById("cover1").classList.remove("hide");
-            document.getElementById("win1").classList.remove("hide");
-        }
-        function hide() {
-            document.getElementById("cover1").classList.add("hide");
-            document.getElementById("win1").classList.add("hide");
-        }
-        function hide_ip() {
-            document.getElementById("ip").value = "";
-        }
-        function hide_port() {
-            document.getElementById("port").value = "";
-        }
-        function ChooseAll() {
-            var tb = document.getElementById("tb");
-            var tr_list = tb.children;
-            for(var i=0;i<tr_list.length;i++){
-                var current_tr = tr_list[i];
-                var checkbox = current_tr.children[0].children[0];
-                checkbox.checked = true;
+        document.getElementsByTagName("table")[0].border = "1"
+        var myTrList = document.getElementsByTagName("tr");
+        var len = myTrList.length;
+        for (var i=0; i<len; i++){
+            myTrList[i].onmouseover = function () {
+                this.style.backgroundColor = "red";  //哪个标签调用该函数，this就指谁,这里只能用this,用myTrList[i]不会起作用,因为在真正调用函数时，i 已经不存在了
             }
-        }
 
-        function CancleAll() {
-            var tb = document.getElementById("tb");
-            var tr_list = tb.children;
-            for(var i=0;i<tr_list.length;i++){
-                var current_tr = tr_list[i];
-                var checkbox = current_tr.children[0].children[0];
-                checkbox.checked = false;
+            myTrList[i].onmouseout = function () {
+                this.style.backgroundColor = "";
             }
-        }
 
-        function ReverseAll() {
-            var tb = document.getElementById("tb");
-            var tr_list = tb.children;
-            for(var i=0;i<tr_list.length;i++){
-                var current_tr = tr_list[i];
-                var checkbox = current_tr.children[0].children[0];
-                if(checkbox.checked) {
-                    checkbox.checked = false;
-                }else {
-                    checkbox.checked = true
-                }
-            }
         }
-
     </script>
 </body>
 </html>
 ```
+* 当用第一种方法绑定事件时，如果要使用this，必须在标签中调用函数时就将this作为参数传入:`<div onclick="f(this);></div>"`，否则在函数中调用的this是全局对象window,在函数中调用对应的位置参数就是对象本身：`function f(t){}`，那么t就是对象
+
+* 第三种绑定事件方法：当需要为某个标签的某个事件添加内容时，可以使用：`tag.addEventListener("click",funnction(){};false)`,其中第一个参数为事件名，第二个参数为要添加的内容，第三个参数若为false，表示冒泡方式时间捕捉，即若有一个父标签和一个子标签，都这样绑定了click事件，那么鼠标点击子标签时，会先触发子标签的事件，再触发父标签的事件，如果为true，则为捕捉式触发事件，即触发时先触发父标签的事件，再触发子标签的事件. 其中body标签为最外部的父标签
+
+
+  
+
