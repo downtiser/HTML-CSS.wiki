@@ -130,3 +130,22 @@ if(条件){
 在编译函数时，会先把其中的局部变量拿出来进行声明,但不进行赋值，所以在调用函数之前，这些变量就已经存在了，只不过没有值，输出时就显示`undefined`
 * 面向对象：`a = "downtiser";function foo(a){this.name = a;} obj = new foo(); console.log(obj.name)`>>>`downtiser`,创建类其实和创建函数类似，只不过可以用this代指对象并添加类属性，类似于python中的`self`,注意实例化对象时要加new,另外也可以添加类方法:`this.f = function(){console.log(123);}`
     * 直接在类中用`this.f = function(){console.log(123);}`定义类函数时，每次实例化对象时都会定义这个函数，导致浪费，所以要进行修改：在定义完类后，`foo.prototype={'f':function(){console.log(123)},'sex':'female'}`定义类原型，原型中的变量及函数只会定义一次，实例化的对象可去原型中调用其中的变量与函数
+
+* js词法分析:
+```javascript
+function fun(age) {
+            console.log(age)
+            var age = 18
+            console.log(age)
+            function age() {}
+            console.log(age())
+            
+        }
+fun(8)
+```
+依次输出`function`,`18`,`18`,词法分析如下:
+* 当编译该函数时，其成为一个active object，即AO,其分别拥有几个属性:形参，局部变量，函数声明表达式，依次进行分析
+1. 形参：形参age编译时因为未传值，所以为undefined,然后编译器会去找实际参数，发现有一个实际参数8，所以age为8。
+2. 局部变量：先去找AO有没有age这个属性，发现有，那么就不改变其值，age还是8.(若没有形参，age就为undefined)
+3. 函数声明表达式:函数声明表达式拥有最高优先权，age就直接被赋为一个function对象。
+* 因此调用该函数时，age已经是一个函数对象了，所以第一个输出function对象，然后给局部变量age赋值，age被修改为18，所以第二个输出18，然后遇到函数声明表达式，因为在编译时就已经运行过了，所以直接跳过，age还是18，第三个输出还是18
