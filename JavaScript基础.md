@@ -109,3 +109,8 @@ if(条件){
     * `function f(arg){return arg;}`，普通函数
     * 匿名函数 `function(){}`只在定义函数时调用，可与setInterval搭配
     * 自执行函数 `(function(arg){console.log(arg)})(a)`函数定义完后直接执行并传入参数，使得无需调用该函数就可以执行函数，当导入js插件时其外部都会定义这么一个函数，避免多个插件的函数名重复导致混乱
+* json序列化:
+    * `JSON.stringify(list)`序列化
+    * `JSON.parse(string)`反序列化
+* 转义:将uri(url的父集)中的特殊字符，如中文进行转义
+    * `encodeURI`
