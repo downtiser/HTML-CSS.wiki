@@ -112,5 +112,21 @@ if(条件){
 * json序列化:
     * `JSON.stringify(list)`序列化
     * `JSON.parse(string)`反序列化
-* 转义:将uri(url的父集)中的特殊字符，如中文进行转义
-    * `encodeURI`
+* 转义:将uri(url的父集)中的特殊字符，如中文进行转义. `url=https://www.baidu.com/s?wd=习近平`
+    * `encodeURI(url)`>>>`https://www.baidu.com/s?wd=%E4%B9%A0%E8%BF%91%E5%B9%B3`对URI中的特殊字符进行编码
+    * `decodeURI()`解码
+    * `encodeURIComponent(url)`>>>`http://www.baidu.com%2Fs%3Fwd%3D%E4%B9%A0%E8%BF%91%E5%B9%B3` 连`:`,`/`都进行编码
+    * `decodeURIComponent()`解码
+    * `escape(str)`将服务端发送的数据中的特殊字符进行转义，便于保存到本地cookie中
+    * `unescape(str)`解码
+* `eval`：可以执行字符串形式的表达式，也可以执行一段代码，并能获取返回值，是python中`eval`和`exec`的合集
+* 时间：用Date对象操作时间:`var t = new Date()`一定要加new,表示创建一个当前时间对象，通过`t.`可以调用该对象下的方法
+    * `t.getMinutes()`获取当前分钟，类似的通过修改Minutes可以获取其他数据
+    * `t.setMinutes(55)`重新设置该对象的分钟值
+* **作用域** :其他语言以代码块作为作用域(用{}作限制);python和js中以函数作为作用域,在某个作用域中定义的函数只在该作用域中生效
+    * 函数作用域在函数执行前就已经创建，在编译过程中就被创建
+    * 函数的作用域存在作用域链，并且也在被调用之前创建，例如函数之中嵌套函数，当使用一个变量时，先在自己的作用域中查找该变量，如果没有就在上一级作用域中找该变量，依次查找，直至报错
+    * 函数内部局部变量提前声明:`function f(){console.log(name);var name = "nob";} f()`不会报错，而是输出`undefined`,原因是js
+在编译函数时，会先把其中的局部变量拿出来进行声明,但不进行赋值，所以在调用函数之前，这些变量就已经存在了，只不过没有值，输出时就显示`undefined`
+* 面向对象：`a = "downtiser";function foo(a){this.name = a;} obj = new foo(); console.log(obj.name)`>>>`downtiser`,创建类其实和创建函数类似，只不过可以用this代指对象并添加类属性，类似于python中的`self`,注意实例化对象时要加new,另外也可以添加类方法:`this.f = function(){console.log(123);}`
+    * 直接在类中用`this.f = function(){console.log(123);}`定义类函数时，每次实例化对象时都会定义这个函数，导致浪费，所以要进行修改：在定义完类后，`foo.prototype={'f':function(){console.log(123)},'sex':'female'}`定义类原型，原型中的变量及函数只会定义一次，实例化的对象可去原型中调用其中的变量与函数
