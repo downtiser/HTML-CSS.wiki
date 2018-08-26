@@ -55,3 +55,10 @@
 * `$(this).html('<div></div>')`获取文本和内部标签，并可传参进行修改,会对文本进行html解析
 * `$(..).val()`获取value属性的值，可传参进行修改
 #### jQuery实现一键添加类删除类
+* `$(...).toggleClass('hide')`如果匹配到的元素包含指定类，就将指定类移除，否则就添加指定类
+#### 属性操作：
+* **attr**:专门用于设置自定义属性
+* `$(..).attr("type")`获取对象指定属性的值，`$(..).attr("name","downtiser")`给属性赋值
+* `.removeAttr('name')`移除指定属性
+* **prop**:专门用于checkbox,radio标签
+* `$(..).prop('checked')`,`$(..).prop('checked','checked')`
