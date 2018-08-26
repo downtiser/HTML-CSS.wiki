@@ -72,4 +72,27 @@
 #### 删除:
 * `.empty()`清空标签中的内容 
 * `.remove()`删除匹配到的标签，也可传参进行筛选
-#### 赋值:`.clone`复制匹配到的标签 
+#### `.clone`复制匹配到的标签
+
+#### css处理：用jQuery直接对css样式进行操作
+* `$(..).css('color',' red')` 第一个参数传样式名，后一个传值
+#### 位置
+* **scroll**
+* `$(window).scrollTop()` 获取当前窗口的滚轮，可赋值进行修改,将Top改为left可以对横向位置的滑轮进行修改
+* `$(div).scrollTop`获取指定标签的滚轮
+* **.offset()**:获取指定标签左上角在HTML中的坐标,(top, left)
+* **.position()** 获取指定标签关于其relative父标签的坐标
+* `$(..).height()`,获取标签实际高度(纯高度)
+* `.innerHeight()`,获取padding+纯高度
+* `.outerHeight()`,获取边框+纯高度+padding高度
+* `.outerHeight(true)`,获取边框+纯高度+padding高度+距离窗口顶部高度
+#### 绑定事件
+* `$(..).click(function(){})`为匹配到的元素绑定指定事件，将click替换为其它事件,无法进行委托
+* `$(..).bind('click',function(){})`第一个参数传事件，后面传操作，无法委托
+* `$(..).unbind('click')`解除绑定,如果第二个参数传入函数，则会解除特定函数的绑定
+* `$(..).delegate('a','click',function(){})` 第一个参数进行子标签筛选，第二个参数绑定事件，第三个传操作，能够委托
+* `$(..).undelegate('a', 'click')`类似
+* `$(..).on('click',function(){})`事件后可以传参进行筛选子标签,筛选后可以委托
+* `$(..).off('click',function(){})`解绑
+* 委托:当用`click`,`bind`进行绑定事件时，是在触发事件前就已经对现有标签进行绑定事件，而对于`delegate`,`on`来说，能够进行委托，即在触发该事件的同时为其绑定事件，所以委托绑定能够给新增标签也绑定事件
+* 阻止后续事件发生:对于a标签来说，本身具有一个click事件，当我们再为它绑定事件时，新事件的优先级高于默认事件，如果想要只执行新事件，然后阻止后续事件的发生，在DOM中：`<a onclick:"return fun(); href="...."></a>`如果fun()返回false，就会阻止事件继续进行，在jQuery中：`$(..).click(function(){return false})`也可以阻止后续事件进行
