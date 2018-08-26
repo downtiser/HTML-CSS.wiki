@@ -62,3 +62,14 @@
 * `.removeAttr('name')`移除指定属性
 * **prop**:专门用于checkbox,radio标签
 * `$(..).prop('checked')`,`$(..).prop('checked','checked')`
+
+#### 添加标签:
+* `tag='<div></div>';$(..).append(tag)`，将新标签添加至匹配到的标签内部最后
+* `.prepend(tag)`添加到内部最前面
+* `.after(tag)`添加到当前标签后面
+* `.before(tag)`添加到当前后面
+
+#### 删除:
+* `.empty()`清空标签中的内容 
+* `.remove()`删除匹配到的标签，也可传参进行筛选
+#### 赋值:`.clone`复制匹配到的标签 
