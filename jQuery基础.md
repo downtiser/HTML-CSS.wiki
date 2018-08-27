@@ -96,3 +96,9 @@
 * `$(..).off('click',function(){})`解绑
 * 委托:当用`click`,`bind`进行绑定事件时，是在触发事件前就已经对现有标签进行绑定事件，而对于`delegate`,`on`来说，能够进行委托，即在触发该事件的同时为其绑定事件，所以委托绑定能够给新增标签也绑定事件
 * 阻止后续事件发生:对于a标签来说，本身具有一个click事件，当我们再为它绑定事件时，新事件的优先级高于默认事件，如果想要只执行新事件，然后阻止后续事件的发生，在DOM中：`<a onclick:"return fun(); href="...."></a>`如果fun()返回false，就会阻止事件继续进行，在jQuery中：`$(..).click(function(){return false})`也可以阻止后续事件进行
+* `$('function(){}')`当页面框架加载完成后自动执行该函数
+
+#### jQuery扩展：为jQuery添加自定义方法:
+* `$.extend({'noob':function(){...}})`,然后$.noob()调用该方法
+* `$.fn.extend({'noob':function(){}})`$(..).noob()调用方法
+* 自己写jQuery扩展时要注意用自执行函数包裹内容，避免变量冲突
