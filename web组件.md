@@ -96,4 +96,45 @@
 ### easy ui 适合做后台管理:[easyUI中文网](http://www.jeasyui.net/)
 
 ### bxslider实现轮播：bxslider是一款小插件，能够实现轮播功能 [bxslider](https://bxslider.com/)
-* 注意，官网上下的源文件中css文件夹下的`jquery.bxslider.css`中图片路径有误，要自行修改
+* 注意，官网上下的源文件中css文件夹下的`jquery.bxslider.css`中图片路径有误，要自行修改. 
+* 各项参数：![https://github.com/downtiser/HTML-CSS/blob/master/bxslider-cnf.jpg](cnf)
+* 使用前要先导入其css文件和js文件，在导入js文件前要先导入jQuery
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="bxslider-4-4.2.12/src/css/jquery.bxslider.css">
+    <style>
+    </style>
+</head>
+<body>
+<!--<ul class="bxslider">-->
+    <!--<li><img src="images/game1.jpg" /></li>-->
+    <!--<li><img src="images/game2.jpg" /></li>-->
+    <!--<li><img src="images/game3.jpg" /></li>-->
+<!--</ul>-->
+<div class="bxslider">
+    <div><img src="images/game1.jpg"></div>
+    <div><img src="images/game2.jpg"></div>
+    <div><img src="images/game3.jpg"></div>
+    <div><img src="images/game4.jpg"></div>
+</div>
+<script src="jquery-1.12.4.js"></script>
+<script src="bxslider-4-4.2.12/src/js/jquery.bxslider.js"></script>
+<script>
+    $(function () {
+        $('.bxslider').bxSlider({
+            auto: true,
+            autoControls: true,
+            stopAutoOnClick: true,
+            pager: true,
+            slideWidth: 203,
+            controls:true
+        });
+    });
+</script>
+</body>
+</html>
+```
