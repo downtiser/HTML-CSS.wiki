@@ -92,7 +92,8 @@
 </body>
 </html>
 ```
-### jquery ui
-### easy ui
+### jquery ui 适合做后台管理:[jquery ui 官网](https://jqueryui.com/)
+### easy ui 适合做后台管理:[easyUI中文网](http://www.jeasyui.net/)
 
-### bxslider实现轮播：
+### bxslider实现轮播：bxslider是一款小插件，能够实现轮播功能 [bxslider](https://bxslider.com/)
+* 注意，官网上下的源文件中css文件夹下的`jquery.bxslider.css`中图片路径有误，要自行修改
